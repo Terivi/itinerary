@@ -1,2 +1,0 @@
-# itinerary
-Seoul and Jeju
