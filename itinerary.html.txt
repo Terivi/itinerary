@@ -1,0 +1,36 @@
+<section data-day="4">
+  <h3>Day 4 — Seoul Morning &amp; Jeju Arrival</h3>
+  <p><strong>9:15 AM:</strong> Jeongdong-gil Stone Wall Walk &amp; Morning Coffee</p>
+  <p><strong>11:00 AM:</strong> Last-Minute Olive Young &amp; Pharmacy Run (Myeongdong Flagship or local branch; duty-free online option)</p>
+  <p><strong>12:15 PM:</strong> Taxi to Gimpo Airport</p>
+  <p><strong>3:00 PM:</strong> Domestic flight to Jeju (bring physical passports and IDP)</p>
+  <p><strong>Evening:</strong> Pick up car rental &amp; 2 car seats, drive to Seogwipo, late dinner if energy permits</p>
+</section>
+
+<section data-day="5">
+  <h3>Day 5 — Seogwipo &amp; Jungmun</h3>
+  <p><strong>9:30 AM:</strong> Jeongbang Waterfall (stroller parked at top stairs) &amp; Oedolgae Rock flat pine cliff boardwalk</p>
+  <p><strong>Midday:</strong> Hueree Natural Park (Sky Garden) &amp; K-BBQ lunch at Damga Hwaro-gui</p>
+  <p><strong>Afternoon:</strong> Full hotel rest &amp; souvenir shopping at Jungmun</p>
+  <p><strong>Dinner:</strong> Anttereu (recommended)</p>
+</section>
+
+<section data-day="6">
+  <h3>Day 6 — Aewol Coast &amp; West Jeju</h3>
+  <p><strong>9:00 AM:</strong> Coastal drive loop north to Aewol (tangerine orchards)</p>
+  <p><strong>9:45 AM:</strong> Gwakji Beach (1-hour sand play)</p>
+  <p><strong>11:00 AM:</strong> Lunch along Aewol Cafe Street (Cafe Myeongja)</p>
+  <p><strong>12:15 PM:</strong> Kids nap in car seats parked outside Arte Kids Park</p>
+  <p><strong>2:00 PM:</strong> Arte Kids Park (bring grip socks; hot/rainy-day pivot)</p>
+  <p><strong>4:00 PM:</strong> Saebyeol Oreum before sunset, then head back south to Seogwipo</p>
+  <p><strong>6:00 PM:</strong> Black Pork BBQ dinner (Heukdonhyang in Seogwipo)</p>
+</section>
+
+<section data-day="7">
+  <h3>Day 7 — South &amp; East Jeju Coast</h3>
+  <p><strong>9:00 AM:</strong> Jeju Olle Trail Route 7 coastal stroll (Sokgol to Beophwan Port, Beomseom Island views)</p>
+  <p><strong>10:30 AM:</strong> Abalone soup &amp; porridge at Seomgol Haejanggguk, then head east</p>
+  <p><strong>1:00 PM:</strong> Jeju Rail Bike (kids nap during scenic east coast drive)</p>
+  <p><strong>Afternoon:</strong> Woojungwon Cafe snack break</p>
+  <p><strong>4:30 PM:</strong> Seongsan Ilchulbong free flat coastal path</p>
+</section>
