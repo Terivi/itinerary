@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Feet Presents Seoul and Jeju</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{--cream:#FDF6EC;--burnt:#C2662D;--navy:#1B2A4A;--sage:#8FA68A;--sage-light:#D4E1D1;--warm-tan:#E8D5B7}
+    *{box-sizing:border-box}
+    body{font-family:'DM Sans',sans-serif;margin:0;background:var(--cream);color:var(--navy);-webkit-font-smoothing:antialiased}
+    h1,h2,h3,h4{font-family:'Playfair Display',serif;color:var(--navy)}
+    .section-eyebrow{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--sage)}
+    .map-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .map-links a{display:inline-flex;align-items:center;border:1px solid var(--warm-tan);border-radius:999px;padding:4px 10px;color:var(--navy);background:#fffaf3;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+    .map-links a:hover{background:var(--navy);color:#fff;transform:translateY(-1px)}
+    .map-links a:focus-visible{outline:3px solid var(--burnt);outline-offset:2px}
+    .phase-btn{font-family:'DM Sans',sans-serif;transition:all .25s ease;border:2px solid transparent;cursor:pointer}
+    .phase-btn:hover,.phase-btn:focus-visible{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+    .phase-btn.active{border-color:var(--navy);box-shadow:0 4px 16px rgba(0,0,0,.2)}
+    .dest-panel{display:none;animation:fadeUp .4s ease}
+    .dest-panel.visible{display:block}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .map-pin{cursor:pointer;transition:transform .2s;transform-box:fill-box;transform-origin:center}
+    .map-pin:hover,.map-pin:focus-visible{transform:scale(1.15)}
+    .map-pin.active circle{fill:var(--burnt)}
+    .timeline-seg{font-family:'DM Sans',sans-serif;cursor:pointer;transition:opacity .2s}
+    .timeline-seg:hover{opacity:.85}
+    .timeline-seg.dim{opacity:.35}
+    .tag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:9999px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600}
+    .toddler-tag{background:var(--sage-light);color:#3d5c3a}
+    .transport-tag{background:#E3E8F0;color:var(--navy)}
+    .leaf{position:absolute;pointer-events:none;opacity:.12;font-size:28px}
+    .overview-row{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:14px;color:var(--navy)}
+    .overview-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+    .overview-arrow{color:var(--sage);flex-shrink:0}
+    .day-card{background:#fffaf3;border:1px solid var(--warm-tan);border-radius:14px;overflow:hidden;transition:box-shadow .2s ease}
+    .day-card:hover{box-shadow:0 3px 10px rgba(27,42,74,.08)}
+    .day-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:transparent;border:none;cursor:pointer;text-align:left;transition:background .2s ease}
+    .day-toggle:hover{background:rgba(232,213,183,.3)}
+    .day-toggle:focus-visible{outline:3px solid var(--burnt);outline-offset:-3px}
+    .day-toggle h4{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--navy);margin:0;letter-spacing:-0.01em}
+    .day-chevron{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--cream);border:1px solid var(--warm-tan);color:var(--burnt);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;flex-shrink:0;transition:transform .25s ease,background .2s ease,color .2s ease}
+    .day-card.collapsed .day-chevron{transform:rotate(-90deg)}
+    .day-toggle:hover .day-chevron{background:var(--burnt);color:#fff;border-color:var(--burnt)}
+    .day-body{padding:4px 16px 16px 16px;border-top:1px solid rgba(232,213,183,.65)}
+    .day-card.collapsed .day-body{display:none}
+    .day-body p{font-family:'DM Sans',sans-serif;font-size:14px;color:var(--navy);margin:10px 0 4px 0;line-height:1.55}
+    .day-body strong{font-weight:700;color:var(--navy)}
+    .day-body em{font-style:italic;color:#46536b}
+    .bulk-toggle-btn{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--burnt);background:#fffaf3;border:1px solid var(--warm-tan);border-radius:999px;padding:4px 11px;cursor:pointer;transition:all .2s ease}
+    .bulk-toggle-btn:hover{background:var(--burnt);color:#fff;border-color:var(--burnt)}
+  </style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+</head>
+<body class="w-full min-h-screen">
+  <header class="relative overflow-hidden" style="background:linear-gradient(135deg,var(--cream) 60%,var(--warm-tan))">
+    <div class="leaf" style="top:12px;right:40px">🍂</div>
+    <div class="leaf" style="top:50px;right:120px;font-size:20px">🍁</div>
+    <div class="max-w-6xl mx-auto px-4 py-8 sm:py-12 relative z-10">
+      <h1 class="text-3xl sm:text-4xl font-bold" style="color:var(--navy)">Little Feet Presents Seoul and Jeju</h1>
+      <p class="mt-2 text-base font-medium" style="color:var(--burnt)">Our 7-Day Seoul &amp; Jeju Itinerary (Toddler-Paced, Pram-Tested &amp; Allergy-Safe) · Seoul → Jeju</p>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <!-- Route Map SVG -->
+    <section aria-label="Route map" class="mb-6">
+      <div class="rounded-2xl p-4 sm:p-6 relative overflow-hidden" style="background:var(--cream);border:1px solid var(--warm-tan)">
+        <svg viewBox="0 0 800 220" class="w-full" role="img" aria-label="Route map showing Seoul to Jeju">
+          <path d="M220 110 Q400 40 580 130" stroke="#8FA68A" stroke-width="2.5" stroke-dasharray="6 4" fill="none"></path>
+          <text x="400" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="#1B2A4A" font-family="DM Sans">✈ Domestic Flight</text>
+
+          <g class="map-pin active" data-dest="seoul" tabindex="0" role="button" aria-label="Seoul">
+            <circle cx="220" cy="110" r="18" fill="#1B2A4A" stroke="#C2662D" stroke-width="2.5"></circle>
+            <text x="220" y="115" text-anchor="middle" fill="white" font-size="12" font-weight="bold" font-family="DM Sans">1</text>
+            <text x="220" y="148" text-anchor="middle" fill="#1B2A4A" font-size="13" font-weight="600" font-family="DM Sans">Seoul (3 nights)</text>
+          </g>
+
+          <g class="map-pin" data-dest="jeju" tabindex="0" role="button" aria-label="Jeju">
+            <circle cx="580" cy="130" r="18" fill="#1B2A4A" stroke="#C2662D" stroke-width="2.5"></circle>
+            <text x="580" y="135" text-anchor="middle" fill="white" font-size="12" font-weight="bold" font-family="DM Sans">2</text>
+            <text x="580" y="168" text-anchor="middle" fill="#1B2A4A" font-size="13" font-weight="600" font-family="DM Sans">Jeju (4 nights)</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section aria-label="Trip timeline" class="mb-6 overflow-x-auto">
+      <div class="flex rounded-xl overflow-hidden" style="min-width:640px;border:1px solid var(--warm-tan)">
+        <button type="button" class="timeline-seg flex-[3] py-3 px-3 text-center text-xs font-semibold text-white" style="background:var(--burnt)" data-dest="seoul">
+          Seoul · Days 1–4 (3 nights)
+        </button>
+        <button type="button" class="timeline-seg flex-[4] py-3 px-3 text-center text-xs font-semibold text-white" style="background:var(--navy)" data-dest="jeju">
+          Jeju · Days 4–7 (4 nights)
+        </button>
+      </div>
+    </section>
+
+    <!-- Filter Buttons -->
+    <nav aria-label="Destination filters" class="flex flex-wrap gap-2 mb-6">
+      <button type="button" class="phase-btn active rounded-full px-4 py-2 text-sm font-semibold" style="background:var(--burnt);color:white" data-filter="seoul">🇰🇷 Seoul</button>
+      <button type="button" class="phase-btn rounded-full px-4 py-2 text-sm font-semibold" style="background:var(--navy);color:white" data-filter="jeju">🌋 Jeju</button>
+      <button type="button" class="phase-btn rounded-full px-4 py-2 text-sm font-semibold" style="background:var(--cream);color:var(--navy);border:2px solid var(--navy)" data-filter="all">↻ Show All</button>
+    </nav>
+
+    <!-- SEOUL -->
+    <article class="dest-panel visible rounded-2xl overflow-hidden shadow-lg mb-6" data-panel="seoul" style="border:1px solid var(--warm-tan)">
+      <div class="relative h-48 sm:h-64 overflow-hidden">
+        <img class="w-full h-full object-cover" loading="lazy" src="https://images.pexels.com/photos/19474885/pexels-photo-19474885.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="Serene autumn scene of Gyeongbokgung Palace pavilion framed by fall foliage in Seoul, South Korea">
+        <div class="absolute bottom-0 left-0 right-0 p-4" style="background:linear-gradient(transparent,rgba(27,42,74,.85))">
+          <h2 class="text-white text-2xl font-bold">Phase 1: The Seoul City Layover</h2>
+          <p class="text-white/90 text-sm mt-1">Days 1–4 · 3 Nights</p>
+        </div>
+      </div>
+      <div class="p-5 sm:p-6" style="background:var(--cream)">
+        <div class="grid sm:grid-cols-2 gap-4 mb-5">
+          <div>
+            <h3 class="section-eyebrow mb-1">Base / Accommodation</h3>
+            <p class="text-sm font-semibold" style="color:var(--navy)">Central Seoul (Myeongdong, City Hall, or Seodaemun)</p>
+            <div class="map-links">
+              <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%ED%98%B8%ED%85%94">Naver: Myeongdong</a>
+              <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Myeongdong+Seoul">Google: Myeongdong</a>
+              <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%8B%9C%EC%B2%AD%20%ED%98%B8%ED%85%94">Naver: City Hall</a>
+              <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Seoul+City+Hall">Google: City Hall</a>
+              <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%84%9C%EB%8C%80%EB%AC%B8%EC%97%AD%20%ED%98%B8%ED%85%94">Naver: Seodaemun</a>
+              <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Seodaemun+Seoul">Google: Seodaemun</a>
+            </div>
+          </div>
+          <div>
+            <h3 class="section-eyebrow mb-1">Transport</h3>
+            <div class="flex flex-wrap gap-1">
+              <span class="transport-tag tag">🚐 Private Van</span>
+              <span class="transport-tag tag">🚕 Taxi</span>
+              <span class="transport-tag tag">🚌 Bus 01A</span>
+              <span class="transport-tag tag">🚶 Walking</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="section-eyebrow m-0">Day-by-Day Itinerary (Days 1–4)</h3>
+            <div class="flex gap-1.5">
+              <button type="button" class="bulk-toggle-btn" data-bulk="expand" data-target="seoul">Expand All</button>
+              <button type="button" class="bulk-toggle-btn" data-bulk="collapse" data-target="seoul">Collapse All</button>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <section data-day="1" class="day-card">
+              <button type="button" class="day-toggle" aria-expanded="true">
+                <h4>Day 1 — Arrival in Seoul</h4>
+                <span class="day-chevron" aria-hidden="true">▾</span>
+              </button>
+              <div class="day-body">
+                <p><strong>Arrive:</strong> Private van from Incheon</p>
+                <p><strong>Evening:</strong> Toddler bedroom wind-down</p>
+                <p><strong>Dinner:</strong> Hotel delivery room-service dinner</p>
+              </div>
+            </section>
+
+            <section data-day="2" class="day-card">
+              <button type="button" class="day-toggle" aria-expanded="true">
+                <h4>Day 2 — Seoul</h4>
+                <span class="day-chevron" aria-hidden="true">▾</span>
+              </button>
+              <div class="day-body">
+                <p><strong>9:30 AM:</strong> Songhyeon Park &amp; Ikseon-dong Hanok pastry walk <em>(OR rainy-day pivot to Myeongdong or Hongdae Juno Hair for a family K-makeover — foreigner-friendly, no booking required!)</em></p>
+                <div class="map-links mb-2">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%97%B4%EB%A6%B0%EC%86%A1%ED%98%84%EB%85%B9%EC%A7%80%EA%B4%91%EC%9E%A5">Naver: Songhyeon</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Songhyun+Park+Seoul">Google: Songhyeon</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%9D%B5%EC%84%A0%EB%8F%99%20%ED%95%9C%EC%98%A5%EA%B1%B0%EB%A6%AC">Naver: Ikseon-dong</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Ikseon-dong+Seoul">Google: Ikseon-dong</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%A4%80%EC%98%A4%ED%97%A4%EC%96%B4%20%EB%AA%85%EB%8F%99">Naver: Juno Hair Myeongdong</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Juno+Hair+Myeongdong+Seoul">Google: Juno Hair Myeongdong</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%A4%80%EC%98%A4%ED%97%A4%EC%96%B4%20%ED%99%8D%EB%8C%80">Naver: Juno Hair Hongdae</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Juno+Hair+Hongdae+Seoul">Google: Juno Hair Hongdae</a>
+                </div>
+                <p><strong>1:30 PM:</strong> Sacred Hotel Bed Nap</p>
+                <p><strong>5:00 PM:</strong> Picnic at Yeouido Hangang Park</p>
+                <div class="map-links">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%97%AC%EC%9D%98%EB%8F%84%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90">Naver: Hangang</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Yeouido+Hangang+Park+Seoul">Google: Hangang</a>
+                </div>
+              </div>
+            </section>
+
+            <section data-day="3" class="day-card">
+              <button type="button" class="day-toggle" aria-expanded="true">
+                <h4>Day 3 — Seoul</h4>
+                <span class="day-chevron" aria-hidden="true">▾</span>
+              </button>
+              <div class="day-body">
+                <p><strong>8:30 AM:</strong> Breakfast at Insadong <em>(pick up hot bungeoppang on your walk or try Samul Bakery Cafe, we did both!)</em></p>
+                <div class="map-links mb-2">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%82%AC%EB%AC%BC%EC%9D%98%EB%AC%BC%EA%B3%A0%EA%B8%B0%20%EC%9D%B8%EC%82%AC%EB%8F%99">Naver: Samul Bakery</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Samul+Bakery+Insadong+Seoul">Google: Samul Bakery</a>
+                </div>
+                <p><strong>9:30 AM:</strong> Dress up day and exploring Gyeongbokgung Palace <em>(take photos further into the courtyards to avoid the crowds!)</em></p>
+                <div class="map-links mb-2">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EA%B2%BD%EB%B3%B5%EA%B6%81">Naver: Gyeongbokgung</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Gyeongbokgung+Palace+Seoul">Google: Gyeongbokgung</a>
+                </div>
+                <p><strong>12:30 PM:</strong> Brass Coin lunch street food run at Tongin Market <em>(walk straight through to exchange your KRW to brass coins and trays)</em></p>
+                <div class="map-links mb-2">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%ED%86%B5%EC%9D%B8%EC%8B%9C%EC%9E%A5">Naver: Tongin Market</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Tongin+Market+Seoul">Google: Tongin Market</a>
+                </div>
+                <p><strong>2:30 PM:</strong> Nap at hotel</p>
+                <p><strong>5:30 PM:</strong> Cheonggyecheon Stream <em>(Take a taxi to the National Theater of Korea, then ride bus 01A to Namsan)</em> &rarr; N Seoul Tower dinner and views <em>(Your kids will like samgyetang at YukChyup Bansang Namsan Tower Branch [육첩반상 남산서울타워점])</em></p>
+                <div class="map-links">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%B2%AD%EA%B3%84%EC%B2%9C">Naver: Cheonggyecheon</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Cheonggyecheon+Stream+Seoul">Google: Cheonggyecheon</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%9C%A1%EC%B2%A9%EB%B0%98%EC%83%81%20%EB%82%A8%EC%82%B0%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C%EC%A0%90">Naver: YukChyup Bansang Namsan</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=N+Seoul+Tower">Google: N Seoul Tower</a>
+                </div>
+              </div>
+            </section>
+
+            <section data-day="4" class="day-card">
+              <button type="button" class="day-toggle" aria-expanded="true">
+                <h4>Day 4 — Seoul Morning &amp; Departure to Jeju</h4>
+                <span class="day-chevron" aria-hidden="true">▾</span>
+              </button>
+              <div class="day-body">
+                <p><strong>9:15 AM:</strong> Jeongdong-gil Stone Wall Walk &amp; Morning Coffee</p>
+                <div class="map-links mb-2">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%A0%95%EB%8F%99%EA%B8%B8">Naver: Jeongdong-gil</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Jeongdong-gil+Seoul">Google: Jeongdong-gil</a>
+                </div>
+                <p><strong>11:00 AM:</strong> Last-Minute Olive Young &amp; Pharmacy Run <em>(Myeongdong Flagship or local branch, or buy online via Duty free shops and save on deals and packing!)</em></p>
+                <div class="map-links mb-2">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EB%AA%85%EB%8F%99%ED%83%80%EC%9A%B4">Naver: Olive Young Flagship</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Olive+Young+Myeongdong+Flagship+Seoul">Google: Olive Young Flagship</a>
+                </div>
+                <p><strong>12:15 PM:</strong> Taxi to Gimpo Airport</p>
+                <div class="map-links">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EA%B9%80%ED%8F%AC%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD">Naver: Gimpo Airport</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Gimpo+International+Airport">Google: Gimpo Airport</a>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="section-eyebrow mb-2">Toddler-Friendly Features</h3>
+          <div class="flex flex-wrap gap-1">
+            <span class="toddler-tag tag">😴 Sacred Hotel Bed Naps 1:30–4 PM</span>
+            <span class="toddler-tag tag">🏨 Room-service dinner on arrival</span>
+            <span class="toddler-tag tag">🚶 Flat stroller-friendly walks</span>
+            <span class="toddler-tag tag">🌧️ Rainy day indoor pivots</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- JEJU -->
+    <article class="dest-panel rounded-2xl overflow-hidden shadow-lg mb-6" data-panel="jeju" style="border:1px solid var(--warm-tan)">
+      <div class="relative h-48 sm:h-64 overflow-hidden">
+        <img class="w-full h-full object-cover" loading="lazy" src="https://images.pexels.com/photos/29134982/pexels-photo-29134982.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="Peaceful beach view with Seongsan Ilchulbong peak on Jeju Island, South Korea">
+        <div class="absolute bottom-0 left-0 right-0 p-4" style="background:linear-gradient(transparent,rgba(27,42,74,.85))">
+          <h2 class="text-white text-2xl font-bold">Phase 2: Jeju Volcanic &amp; Autumn Magic</h2>
+          <p class="text-white/90 text-sm mt-1">Days 4–7 · 4 Nights</p>
+        </div>
+      </div>
+      <div class="p-5 sm:p-6" style="background:var(--cream)">
+        <div class="grid sm:grid-cols-2 gap-4 mb-5">
+          <div>
+            <h3 class="section-eyebrow mb-1">Base / Accommodation</h3>
+            <p class="text-sm font-semibold" style="color:var(--navy)">Pension or scenic Airbnb in Beophwandong (법환동 · Seogwipo)</p>
+            <div class="map-links">
+              <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EB%B2%95%ED%99%98%EB%8F%99%20%ED%8E%9C%EC%85%98">Open in Naver Map</a>
+              <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Beophwan-dong+Seogwipo+Jeju">Open in Google Maps</a>
+            </div>
+          </div>
+          <div>
+            <h3 class="section-eyebrow mb-1">Transport</h3>
+            <div class="flex flex-wrap gap-1">
+              <span class="transport-tag tag">✈️ Domestic Flight</span>
+              <span class="transport-tag tag">🚗 Rental Car + 2 Car Seats</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="section-eyebrow m-0">Day-by-Day Itinerary (Days 4–7)</h3>
+            <div class="flex gap-1.5">
+              <button type="button" class="bulk-toggle-btn" data-bulk="expand" data-target="jeju">Expand All</button>
+              <button type="button" class="bulk-toggle-btn" data-bulk="collapse" data-target="jeju">Collapse All</button>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <section data-day="4" class="day-card">
+              <button type="button" class="day-toggle" aria-expanded="true">
+                <h4>Day 4 (Afternoon &amp; Evening) — Jeju Arrival</h4>
+                <span class="day-chevron" aria-hidden="true">▾</span>
+              </button>
+              <div class="day-body">
+                <p><strong>3:00 PM:</strong> Domestic flight to Jeju <em>(bring physical passports and IDP)</em></p>
+                <div class="map-links mb-2">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD">Naver: Jeju Airport</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Jeju+International+Airport">Google: Jeju Airport</a>
+                </div>
+                <p><strong>Evening:</strong> Pick up car rental &amp; 2 car seats, drive to Beophwandong (Seogwipo), late dinner if energy permits</p>
+              </div>
+            </section>
+
+            <section data-day="5" class="day-card">
+              <button type="button" class="day-toggle" aria-expanded="true">
+                <h4>Day 5 — Seogwipo &amp; Jungmun</h4>
+                <span class="day-chevron" aria-hidden="true">▾</span>
+              </button>
+              <div class="day-body">
+                <p><strong>9:30 AM:</strong> Jeongbang Waterfall <em>(stroller parked at top stairs)</em> &amp; Oedolgae Rock flat pine cliff boardwalk</p>
+                <div class="map-links mb-2">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%A0%95%EB%B0%A9%ED%8F%AD%ED%8F%AC">Naver: Jeongbang</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Jeongbang+Waterfall+Jeju">Google: Jeongbang</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%99%B8%EB%8F%8C%EA%B0%9C">Naver: Oedolgae</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Oedolgae+Rock+Jeju">Google: Oedolgae</a>
+                </div>
+                <p><strong>Midday:</strong> Hueree Natural Park (Sky Garden) &amp; K-BBQ lunch at Damga Hwaro-gui</p>
+                <div class="map-links mb-2">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%ED%9C%B4%EC%95%A0%EB%A6%AC%EC%9E%90%EC%97%B0%EC%83%9D%ED%99%9C%EA%B3%B5%EC%9B%90">Naver: Hueree Park</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Hueree+Natural+Park+Jeju">Google: Hueree Park</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EB%8B%B4%EA%B0%80%ED%99%94%EB%A1%9C%EA%B5%AC%EC%9D%B4%20%EC%A0%9C%EC%A3%BC%EC%84%9C%EA%B7%80%ED%8F%AC%EC%A0%90">Naver: Damga Hwaro-gui</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Damga+Hwaro-gui+Jeju">Google: Damga Hwaro-gui</a>
+                </div>
+                <p><strong>Afternoon:</strong> Full hotel rest &amp; souvenir shopping at Jungmun</p>
+                <p><strong>Dinner:</strong> Anttereu (recommended)</p>
+                <div class="map-links">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%95%88%EB%9C%A8%EB%A0%88%EC%A0%9C%EC%A3%BC%EC%A7%91">Naver: Anttereu</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Anttereu+Jeju">Google: Anttereu</a>
+                </div>
+              </div>
+            </section>
+
+            <section data-day="6" class="day-card">
+              <button type="button" class="day-toggle" aria-expanded="true">
+                <h4>Day 6 — Aewol Coast &amp; West Jeju</h4>
+                <span class="day-chevron" aria-hidden="true">▾</span>
+              </button>
+              <div class="day-body">
+                <p><strong>9:00 AM:</strong> Coastal drive loop north to Aewol <em>(tangerine orchards)</em></p>
+                <p><strong>9:45 AM:</strong> Gwakji Beach <em>(1-hour sand play)</em></p>
+                <div class="map-links mb-2">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EA%B3%BD%EC%A7%80%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5">Naver: Gwakji Beach</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Gwakji+Beach+Jeju">Google: Gwakji Beach</a>
+                </div>
+                <p><strong>11:00 AM:</strong> Lunch along Aewol Cafe Street (Cafe Myeongja)</p>
+                <div class="map-links mb-2">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%95%A0%EC%9B%94%EC%B9%B4%ED%8E%98%EA%B1%B0%EB%A6%AC">Naver: Aewol</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Aewol+Cafe+Street+Jeju">Google: Aewol</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EB%AA%85%EC%9E%90%20%EC%A0%9C%EC%A3%BC">Naver: Cafe Myeongja</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Cafe+Myeongja+Jeju">Google: Cafe Myeongja</a>
+                </div>
+                <p><strong>12:15 PM:</strong> Kids nap in car seats parked outside Arte Kids Park</p>
+                <p><strong>2:00 PM:</strong> Arte Kids Park <em>(bring grip socks; hot/rainy-day pivot)</em></p>
+                <div class="map-links mb-2">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%95%84%EB%A5%B4%EB%96%BC%ED%82%A4%EC%A6%88%ED%8C%8C%ED%81%AC%20%EC%A0%9C%EC%A3%BC">Naver: Arte Kids Park</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Arte+Kids+Park+Jeju">Google: Arte Kids Park</a>
+                </div>
+                <p><strong>4:00 PM:</strong> Saebyeol Oreum before sunset, then head back south to Seogwipo</p>
+                <div class="map-links mb-2">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%83%88%EB%B3%84%EC%98%A4%EB%A6%84">Naver: Saebyeol Oreum</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Saebyeol+Oreum+Jeju">Google: Saebyeol Oreum</a>
+                </div>
+                <p><strong>6:00 PM:</strong> Black Pork BBQ dinner (Heukdonhyang in Seogwipo)</p>
+                <div class="map-links">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%ED%9D%91%EB%8F%88%ED%96%A5%20%EC%84%9C%EA%B7%80%ED%8F%AC">Naver: Heukdonhyang</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Heukdonhyang+Seogwipo+Jeju">Google: Heukdonhyang</a>
+                </div>
+              </div>
+            </section>
+
+            <section data-day="7" class="day-card">
+              <button type="button" class="day-toggle" aria-expanded="true">
+                <h4>Day 7 — South &amp; East Jeju Coast</h4>
+                <span class="day-chevron" aria-hidden="true">▾</span>
+              </button>
+              <div class="day-body">
+                <p><strong>9:00 AM:</strong> Jeju Olle Trail Route 7 coastal stroll <em>(Sokgol to Beophwan Port, Beomseom Island views)</em></p>
+                <div class="map-links mb-2">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EB%B2%95%ED%99%98%ED%8F%AC%EA%B5%AC">Naver: Beophwan Port</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Beophwan+Port+Jeju">Google: Beophwan Port</a>
+                </div>
+                <p><strong>10:30 AM:</strong> Abalone soup &amp; porridge at Seomgol Haejanggguk, then head east</p>
+                <div class="map-links mb-2">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%84%AC%EA%B3%A8%ED%95%B4%EC%9E%A5%EA%B5%AD%20%EC%84%9C%EA%B7%80%ED%8F%AC">Naver: Seomgol Haejangguk</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Seomgol+Haejangguk+Jeju">Google: Seomgol Haejangguk</a>
+                </div>
+                <p><strong>1:00 PM:</strong> Jeju Rail Bike <em>(kids nap during scenic east coast drive)</em></p>
+                <div class="map-links mb-2">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EB%A0%88%EC%9D%BC%EB%B0%94%EC%9D%B4%ED%81%AC">Naver: Jeju Rail Bike</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Jeju+Rail+Bike">Google: Jeju Rail Bike</a>
+                </div>
+                <p><strong>Afternoon:</strong> Woojungwon Cafe snack break</p>
+                <div class="map-links mb-2">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%9A%B0%EC%A0%95%EC%9B%90%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%20%EC%A0%9C%EC%A3%BC%EC%82%BC%EB%82%98%EB%AC%B4%EC%A0%90">Naver: Woojungwon Cafe</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Woojungwon+Cafe+Jeju">Google: Woojungwon Cafe</a>
+                </div>
+                <p><strong>4:30 PM:</strong> Seongsan Ilchulbong free flat coastal path</p>
+                <div class="map-links">
+                  <a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EC%84%B1%EC%82%B0%EC%9D%BC%EC%B6%9C%EB%B4%89">Naver: Seongsan</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Seongsan+Ilchulbong+Jeju">Google: Seongsan</a>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="section-eyebrow mb-2">Toddler-Friendly Features</h3>
+          <div class="flex flex-wrap gap-1">
+            <span class="toddler-tag tag">😴 Car seat naps during scenic drives</span>
+            <span class="toddler-tag tag">🏨 Full hotel rest &amp; downtime</span>
+            <span class="toddler-tag tag">🚗 Car seats included with rental</span>
+            <span class="toddler-tag tag">🌿 Flat coastal paths</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Legend & Overview -->
+    <aside class="grid sm:grid-cols-2 gap-4 mb-8">
+      <div class="rounded-2xl p-5" style="background:var(--cream);border:1px solid var(--warm-tan)">
+        <h3 class="section-eyebrow mb-3" style="color:var(--navy)">Transport Legend</h3>
+        <div class="grid grid-cols-2 gap-2 text-xs mb-3">
+          <div class="flex items-center gap-2"><span>🚐</span> Private Van</div>
+          <div class="flex items-center gap-2"><span>✈️</span> Flight</div>
+          <div class="flex items-center gap-2"><span>🚗</span> Rental Car</div>
+          <div class="flex items-center gap-2"><span>🚕</span> Taxi</div>
+          <div class="flex items-center gap-2"><span>🚶</span> Walking</div>
+          <div class="flex items-center gap-2"><span>🚌</span> Bus</div>
+        </div>
+        <h3 class="section-eyebrow mb-2 mt-3" style="color:#3d5c3a">Toddler-Friendly Icons</h3>
+        <div class="grid grid-cols-1 gap-1 text-xs">
+          <div class="flex items-center gap-2"><span>😴</span> Sacred Hotel Bed Nap</div>
+          <div class="flex items-center gap-2"><span>🚶</span> Stroller-friendly route</div>
+          <div class="flex items-center gap-2"><span>🛗</span> Elevator access</div>
+          <div class="flex items-center gap-2"><span>🏠</span> Indoor option</div>
+          <div class="flex items-center gap-2"><span>🚕</span> Low-stress transfer</div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl p-5" style="background:var(--cream);border:1px solid var(--warm-tan)">
+        <h3 class="section-eyebrow mb-3" style="color:var(--navy)">Complete Route Overview</h3>
+        <div class="overview-row"><span class="overview-dot" style="background:var(--burnt)"></span><strong>Seoul</strong> — Days 1–4 (3 nights)</div>
+        <div class="overview-row"><span class="overview-arrow">→</span><span class="text-xs" style="color:var(--sage)">✈ Flight</span></div>
+        <div class="overview-row"><span class="overview-dot" style="background:var(--navy)"></span><strong>Jeju</strong> — Days 4–7 (4 nights)</div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="text-center py-4 text-xs" style="color:var(--sage)">
+    <p>Little Feet Presents Seoul and Jeju · Custom Visual Travel Itinerary</p>
+  </footer>
+
+  <script>
+    function show(dest) {
+      if (dest === 'all') {
+        showAll();
+        return;
+      }
+      document.querySelectorAll('.dest-panel').forEach(p => {
+        p.classList.toggle('visible', p.dataset.panel === dest);
+      });
+      document.querySelectorAll('.map-pin').forEach(p => {
+        p.classList.toggle('active', p.dataset.dest === dest);
+      });
+      document.querySelectorAll('.phase-btn[data-filter]').forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === dest);
+      });
+      document.querySelectorAll('.timeline-seg').forEach(s => {
+        s.classList.toggle('dim', s.dataset.dest !== dest);
+      });
+    }
+
+    function showAll() {
+      document.querySelectorAll('.dest-panel').forEach(p => p.classList.add('visible'));
+      document.querySelectorAll('.map-pin').forEach(p => p.classList.add('active'));
+      document.querySelectorAll('.phase-btn[data-filter]').forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === 'all');
+      });
+      document.querySelectorAll('.timeline-seg').forEach(s => s.classList.remove('dim'));
+    }
+
+    document.querySelectorAll('.map-pin').forEach(pin => {
+      const handler = () => show(pin.dataset.dest);
+      pin.addEventListener('click', handler);
+      pin.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handler();
+        }
+      });
+    });
+
+    document.querySelectorAll('.phase-btn[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => show(btn.dataset.filter));
+    });
+
+    document.querySelectorAll('.timeline-seg').forEach(seg => {
+      seg.addEventListener('click', () => show(seg.dataset.dest));
+    });
+
+    document.querySelectorAll('.day-toggle').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const card = toggle.closest('.day-card');
+        const isCollapsed = card.classList.toggle('collapsed');
+        toggle.setAttribute('aria-expanded', String(!isCollapsed));
+      });
+    });
+
+    document.querySelectorAll('.bulk-toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const panel = document.querySelector(`.dest-panel[data-panel="${btn.dataset.target}"]`);
+        const shouldCollapse = btn.dataset.bulk === 'collapse';
+        panel.querySelectorAll('.day-card').forEach(card => {
+          card.classList.toggle('collapsed', shouldCollapse);
+          const toggle = card.querySelector('.day-toggle');
+          if (toggle) toggle.setAttribute('aria-expanded', String(!shouldCollapse));
+        });
+      });
+    });
+  </script>
+</body>
+</html>
