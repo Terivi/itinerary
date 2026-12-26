@@ -54,6 +54,16 @@
   <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
 </head>
 <body class="w-full min-h-screen">
+  <div id="gate" style="position:fixed;inset:0;z-index:9999;background:#FDF6EC;display:flex;align-items:center;justify-content:center;padding:24px;font-family:'DM Sans',sans-serif">
+  <div style="max-width:380px;width:100%;background:#fffaf3;border:1px solid #E8D5B7;border-radius:20px;padding:28px;text-align:center;box-shadow:0 10px 30px rgba(27,42,74,.1)">
+    <p style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8FA68A;margin:0 0 6px">Little Feet Travels</p>
+    <h2 style="font-family:'Playfair Display',serif;color:#1B2A4A;font-size:24px;margin:0 0 8px">Buyer Access</h2>
+    <p style="color:#5c667a;font-size:13px;margin:0 0 16px">Enter the access code from your itinerary guide to unlock interactive maps.</p>
+    <input id="pw" type="password" placeholder="Access code" style="width:100%;padding:11px 14px;border:1px solid #E8D5B7;border-radius:12px;font-size:14px;margin-bottom:10px;text-align:center">
+    <button type="button" onclick="unlock()" style="width:100%;padding:11px;border:none;border-radius:999px;background:#C2662D;color:#fff;font-weight:700;font-size:14px;cursor:pointer">Unlock Itinerary</button>
+    <p id="err" style="color:#C2662D;font-size:12px;margin:8px 0 0;display:none">Incorrect code. Please check your guide.</p>
+  </div>
+</div>
   <header class="relative overflow-hidden" style="background:linear-gradient(135deg,var(--cream) 60%,var(--warm-tan))">
     <div class="leaf" style="top:12px;right:40px">🍂</div>
     <div class="leaf" style="top:50px;right:120px;font-size:20px">🍁</div>
@@ -323,10 +333,11 @@
                 </div>
                 <p><strong>Midday:</strong> Hueree Natural Park <em>(don't miss the Sky Garden!)</em> &amp; K-BBQ lunch at Damga Hwaro-gui</p>
                 <div class="map-links mb-2">
-                  <a target="_blank" rel="noopener noreferrer" href="https://naver.com">Naver: Hueree Park</a>
-                  <a target="_blank" rel="noopener noreferrer" href="https://google.com">Google: Hueree Park</a>
-                  <a target="_blank" rel="noopener noreferrer" href="https://naver.com">Naver: Damga Hwaro-gui</a>
-                  <a target="_blank" rel="noopener noreferrer" href="https://google.com">Google: Damga Hwaro-gui</a>
+                  <div class="map-links mb-2">
+  <a target="_blank" rel="noopener noreferrer" href="https://naver.com">Naver: Hueree Park</a>
+  <a target="_blank" rel="noopener noreferrer" href="https://google.com">Google: Hueree Park</a>
+  <a target="_blank" rel="noopener noreferrer" href="https://naver.com">Naver: Damga Hwaro-gui</a>
+  <a target="_blank" rel="noopener noreferrer" href="https://google.com">Google: Damga Hwaro-gui</a>
                 </div>
                 <p><strong>Afternoon:</strong> Full hotel rest &amp; E-Mart run for grab-and-go bread, milk &amp; car snacks for the road, and baby supplies <em>(nappies and wipes)</em></p>
                 <div class="map-links mb-2">
@@ -559,5 +570,74 @@
       });
     });
   </script>
+<script>
+const naverMap = {
+  "Myeongdong": "명동",
+  "City Hall": "서울시청",
+  "Seodaemun": "서대문역",
+  "Songhyeon": "열린송현녹지광장",
+  "Ikseon-dong": "익선동 한옥거리",
+  "Juno Hair Myeongdong": "준오헤어 명동",
+  "Juno Hair Hongdae": "준오헤어 홍대",
+  "Hangang": "여의도한강공원",
+  "Samul Bakery": "사물의물고기 인사동",
+  "Gyeongbokgung": "경복궁",
+  "Tongin Market": "통인시장",
+  "Cheonggyecheon": "청계천",
+  "YukChyup Bansang Namsan": "육첩반상 남산서울타워점",
+  "Jeongdong-gil": "정동길",
+  "Olive Young Flagship": "올리브영 명동타운",
+  "Gimpo Airport": "김포국제공항",
+  "Jeju Airport": "제주국제공항",
+  "Jeongbang": "정방폭포",
+  "Oedolgae": "외돌개",
+  "Hueree Park": "휴애리자연생활공원",
+  "Damga Hwaro-gui": "담가화로구이 제주서귀포점",
+  "E-Mart Seogwipo": "이마트 서귀포점",
+  "Anttereu": "안뜨레제주집",
+  "Gwakji Beach": "곽지해수욕장",
+  "Aewol": "애월카페거리",
+  "Cafe Myeongja": "명자 제주",
+  "Arte Kids Park": "아르떼키즈파크 제주",
+  "Saebyeol Oreum": "새별오름",
+  "Heukdonhyang": "흑돈향 서귀포",
+  "Beophwan Port": "법환포구",
+  "Seomgol Haejangguk": "섬골해장국 서귀포",
+  "Jeju Rail Bike": "제주레일바이크",
+  "Woojungwon Cafe": "우정원베이커리 제주삼나무점",
+  "Seongsan": "성산일출봉",
+  "Rainbow Coastal Road": "도두동 무지개해안도로",
+  "Cafe NamoNamo": "카페 나모나모",
+  "Hi, Jeonbok": "안녕전복 제주공항본점"
+};
+
+document.querySelectorAll('.map-links a').forEach(a => {
+  const label = a.textContent.trim();
+  if (label.startsWith('Naver:')) {
+    const key = label.replace('Naver:', '').trim();
+    const q = naverMap[key] || key;
+    a.href = 'https://map.' + 'naver.com' + encodeURIComponent(q);
+  } else if (label.startsWith('Google:')) {
+    const key = label.replace('Google:', '').trim();
+    a.href = 'https://www.' + 'google.com' + encodeURIComponent(key + ' South Korea');
+  }
+});
+
+function unlock() {
+  const val = document.getElementById('pw').value.trim().toUpperCase();
+  if (val === 'LITTLEFEET') {
+    document.getElementById('gate').style.display = 'none';
+    sessionStorage.setItem('lf_unlocked', '1');
+  } else {
+    document.getElementById('err').style.display = 'block';
+  }
+}
+if (sessionStorage.getItem('lf_unlocked') === '1') {
+  document.getElementById('gate').style.display = 'none';
+}
+document.getElementById('pw').addEventListener('keydown', e => {
+  if (e.key === 'Enter') unlock();
+});
+</script>
 </body>
 </html>
