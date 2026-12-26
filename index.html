@@ -616,10 +616,10 @@ document.querySelectorAll('.map-links a').forEach(a => {
   if (label.startsWith('Naver:')) {
     const key = label.replace('Naver:', '').trim();
     const q = naverMap[key] || key;
-    a.href = 'https://map.' + 'naver.com' + encodeURIComponent(q);
+    a.href = 'https://naver.com' + encodeURIComponent(q);
   } else if (label.startsWith('Google:')) {
     const key = label.replace('Google:', '').trim();
-    a.href = 'https://www.' + 'google.com' + encodeURIComponent(key + ' South Korea');
+    a.href = 'https://google.com' + encodeURIComponent(key);
   }
 });
 
