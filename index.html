@@ -611,6 +611,10 @@ const naverMap = {
   "Hi, Jeonbok": "안녕전복 제주공항본점"
 };
 
+const googleMap = {
+  "Anttereu": "Antteureu Seogwipo"
+};
+
 document.querySelectorAll('.map-links a').forEach(a => {
   const label = a.textContent.trim();
   if (label.startsWith('Naver:')) {
@@ -619,7 +623,8 @@ document.querySelectorAll('.map-links a').forEach(a => {
     a.href = 'https://map.' + 'naver.com' + '/v5/search/' + encodeURIComponent(q);
   } else if (label.startsWith('Google:')) {
     const key = label.replace('Google:', '').trim();
-    a.href = 'https://www.' + 'google.com' + '/maps/search/?api=1&query=' + encodeURIComponent(key);
+    const q = googleMap[key] || key;
+    a.href = 'https://www.' + 'google.com' + '/maps/search/?api=1&query=' + encodeURIComponent(q);
   }
 });
 function unlock() {
